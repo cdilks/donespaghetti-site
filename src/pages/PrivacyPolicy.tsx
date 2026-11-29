@@ -162,7 +162,9 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Google Maps SDK for Android</strong> (maps). Showing a map downloads map
-            tiles from Google. The SDK also sends Google your IP address, your device model
+            tiles from Google, so Google receives the area the map shows. In Mileage, a
+            trip's map shows the area around that trip, which can reveal where you drove. The
+            raw location points of your trips never leave your phone. The SDK also sends Google your IP address, your device model
             and OS version, the SDK version, a pseudonymous identifier used only by the SDK,
             crash details from inside the SDK, and how you interact with the map, such as
             panning and zooming. Google uses this to run and improve its services and to
@@ -407,7 +409,7 @@ export function PrivacyPolicy() {
           This policy explains what information {company.legalName}'s apps and website
           collect, why, and the choices you have. The short version: most of our apps work
           without an account, we never sell your data, and anything you create in our apps
-          stays on your device unless you choose to sign in and sync it.
+          is stored on your device unless you choose to sign in and sync it.
         </p>
       }
       sections={sections}
