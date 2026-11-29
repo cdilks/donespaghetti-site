@@ -92,8 +92,7 @@ const sections: LegalSection[] = [
             <strong>Your deletion request email:</strong> if you asked by email, we keep your
             request and our reply. They include your email address, so they are linked to
             the deleted account. We keep them only as a record that we handled your request,
-            for as long as we need that record to meet our legal obligations, and then
-            delete them. See the <Link to={routes.privacy.path}>Privacy Policy</Link>.
+            for 2 years, and then delete them. See the <Link to={routes.privacy.path}>Privacy Policy</Link>.
           </li>
         </ul>
       </>

@@ -294,8 +294,7 @@ const sections: LegalSection[] = [
           with it. We keep nothing else tied to the account, with two exceptions: anything the
           law requires us to keep, and, if you asked by email, your request and our reply.
           Those include your email address. We keep them only as a record that we handled
-          your request, for as long as we need that record to meet our legal obligations,
-          and then delete them. See <Link to={routes.brasaDeleteAccount.path}>Delete your Brasa account</Link> and{' '}
+          your request, for 2 years, and then delete them. See <Link to={routes.brasaDeleteAccount.path}>Delete your Brasa account</Link> and{' '}
           <Link to={routes.mileageDeleteAccount.path}>Delete your Mileage account</Link>.
         </p>
         <p>
