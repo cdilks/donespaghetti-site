@@ -291,8 +291,11 @@ const sections: LegalSection[] = [
           If you sign in, your account and the data stored with it are kept until you delete
           your account. You can delete it from the App's settings, or by request if you no
           longer have the App. Deletion removes your Firebase account and the data stored
-          with it, and we keep nothing else tied to the account unless the law requires it.
-          See <Link to={routes.brasaDeleteAccount.path}>Delete your Brasa account</Link> and{' '}
+          with it. We keep nothing else tied to the account, with two exceptions: anything the
+          law requires us to keep, and, if you asked by email, your request and our reply.
+          Those include your email address. We keep them only as a record that we handled
+          your request, for as long as we need that record to meet our legal obligations,
+          and then delete them. See <Link to={routes.brasaDeleteAccount.path}>Delete your Brasa account</Link> and{' '}
           <Link to={routes.mileageDeleteAccount.path}>Delete your Mileage account</Link>.
         </p>
         <p>

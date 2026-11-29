@@ -77,8 +77,9 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Once your account is deleted, we keep nothing tied to it, except anything the law
-          requires us to keep.
+          Once your account is deleted, we keep nothing tied to it, with two exceptions:
+          anything the law requires us to keep, and your deletion request email if you sent
+          one.
         </p>
         <ul>
           <li>
@@ -88,8 +89,11 @@ const sections: LegalSection[] = [
             Analytics and then deleted.
           </li>
           <li>
-            <strong>Your deletion request email:</strong> kept for our records, as described
-            in the <Link to={routes.privacy.path}>Privacy Policy</Link>.
+            <strong>Your deletion request email:</strong> if you asked by email, we keep your
+            request and our reply. They include your email address, so they are linked to
+            the deleted account. We keep them only as a record that we handled your request,
+            for as long as we need that record to meet our legal obligations, and then
+            delete them. See the <Link to={routes.privacy.path}>Privacy Policy</Link>.
           </li>
         </ul>
       </>
