@@ -72,7 +72,7 @@ export const apps: App[] = [
       'Requires an account. You sign in with Google, with an email and password, or with an emailed sign-in link, through Firebase Authentication. Cloud Firestore stores a small profile for your account: your email address, name, plan, number of seats, when the account was created and last used, and the driver type you pick (gig, self-employed, or employee). See "Accounts and sign-in" above.',
       'Uses precise location, including in the background when you choose "Allow all the time," to detect and record your drives automatically. Your trips, routes, places, vehicle, and odometer readings are stored only on your device. They are never sent to us or anyone else.',
       "Reads physical activity and your car's Bluetooth or Android Auto connection on your device only, to know when a drive starts.",
-      'Draws trip maps with the Google Maps SDK, which downloads map tiles from Google.',
+      'Draws trip maps with the Google Maps SDK. Showing a map downloads map tiles from Google, and the SDK sends Google your IP address, device model, OS version, an SDK-only pseudonymous identifier, crash details from inside the SDK, and map interactions such as panning and zooming.',
       "Sends anonymous battery and performance diagnostics through Google Analytics for Firebase, such as battery use around drives and why the app was closed, along with Analytics' automatic events, an app-instance identifier, your device model, and your Android version. Mileage sends no location, trip, address, or vehicle data, though Analytics may derive an approximate location from your IP address.",
       'Does not show ads and does not collect the advertising ID. Ad personalization is turned off. There are no in-app purchases yet.',
     ],

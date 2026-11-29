@@ -162,7 +162,11 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Google Maps SDK for Android</strong> (maps). Showing a map downloads map
-            tiles from Google. See the{' '}
+            tiles from Google. The SDK also sends Google your IP address, your device model
+            and OS version, the SDK version, a pseudonymous identifier used only by the SDK,
+            crash details from inside the SDK, and how you interact with the map, such as
+            panning and zooming. Google uses this to run and improve its services and to
+            measure SDK use. See the{' '}
             <a href="https://policies.google.com/privacy" rel="noopener">
               Google Privacy Policy
             </a>
