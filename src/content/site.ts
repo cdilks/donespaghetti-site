@@ -14,10 +14,12 @@ export interface App {
   features: string[]
   /** One-line price note under the download button. */
   pricing: string
-  playUrl: string
+  /** Public Google Play listing. Apps without one (still in closed testing) are
+   *  covered by the Privacy Policy but not shown as a home page card. */
+  playUrl?: string
   /** Data-related features, listed in the Privacy Policy's "Apps covered" section. */
   dataNotes: string[]
-  /** Page explaining how to delete an account, for Apps with optional sign-in. */
+  /** Page explaining how to delete an account, for Apps with sign-in. */
   deleteAccountPath?: string
 }
 
@@ -57,11 +59,29 @@ export const apps: App[] = [
       'Sends crash reports through Firebase Crashlytics (stack trace, device model, OS version, app version, and a random installation ID). Crash reports are kept for 90 days.',
       'Sends usage analytics through Google Analytics for Firebase, such as a focus session starting, completing, or being skipped, and which screen was opened. Analytics may derive an approximate location from your IP address. You can turn analytics off in Settings → Share anonymous usage data.',
       'Timer settings and focus history are stored only on your device unless you choose to sign in.',
-      'Optional sign-in with Google, where available in your version of Brasa, backs up and syncs your timer settings and focus history (a count of completed focus sessions per day) through Firebase Authentication and Cloud Firestore. See "If you choose to sign in" above.',
+      'Optional sign-in with Google, where available in your version of Brasa, backs up and syncs your timer settings and focus history (a count of completed focus sessions per day) through Firebase Authentication and Cloud Firestore. See "Accounts and sign-in" above.',
     ],
     deleteAccountPath: '/brasa/delete-account',
   },
+  {
+    name: 'Mileage (Beta)',
+    summary: 'A business mileage log that records your drives automatically.',
+    features: [],
+    pricing: 'Free during the beta',
+    dataNotes: [
+      'Requires an account. You sign in with Google, with an email and password, or with an emailed sign-in link, through Firebase Authentication. Cloud Firestore stores a small profile for your account: your email address, name, plan, number of seats, when the account was created and last used, and the driver type you pick (gig, self-employed, or employee). See "Accounts and sign-in" above.',
+      'Uses precise location, including in the background when you choose "Allow all the time," to detect and record your drives automatically. Your trips, routes, places, vehicle, and odometer readings are stored only on your device. They are never sent to us or anyone else.',
+      "Reads physical activity and your car's Bluetooth or Android Auto connection on your device only, to know when a drive starts.",
+      'Draws trip maps with the Google Maps SDK, which downloads map tiles from Google.',
+      "Sends anonymous battery and performance diagnostics through Google Analytics for Firebase, such as battery use around drives and why the app was closed, along with Analytics' automatic events, an app-instance identifier, your device model, and your Android version. Mileage sends no location, trip, address, or vehicle data, though Analytics may derive an approximate location from your IP address.",
+      'Does not show ads and does not collect the advertising ID. Ad personalization is turned off. There are no in-app purchases yet.',
+    ],
+    deleteAccountPath: '/mileage/delete-account',
+  },
 ]
+
+/** Apps with a public Google Play listing, shown as cards on the home page. */
+export const listedApps = apps.filter((app): app is App & { playUrl: string } => !!app.playUrl)
 
 export interface RouteMeta {
   path: string
@@ -92,6 +112,12 @@ export const routes = {
     title: 'Delete your Brasa account · Done Spaghetti LLC',
     description:
       'How to delete your Brasa account and synced data, in the app or by email request.',
+  },
+  mileageDeleteAccount: {
+    path: '/mileage/delete-account',
+    title: 'Delete your Mileage account · Done Spaghetti LLC',
+    description:
+      'How to delete your Mileage account and data, in the app or by email request.',
   },
   notFound: {
     path: '/404',

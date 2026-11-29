@@ -17,6 +17,7 @@ const pages = [
   [routes.privacy, 'privacy-policy.html'],
   [routes.terms, 'terms-of-service.html'],
   [routes.brasaDeleteAccount, 'brasa/delete-account.html'],
+  [routes.mileageDeleteAccount, 'mileage/delete-account.html'],
   [routes.notFound, '404.html'],
 ]
 

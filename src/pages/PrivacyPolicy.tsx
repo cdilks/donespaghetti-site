@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { LegalPage, type LegalSection } from '../components/LegalPage'
 import { apps, company, routes } from '../content/site'
 
-export const PRIVACY_EFFECTIVE_DATE = 'October 17, 2026'
+export const PRIVACY_EFFECTIVE_DATE = 'November 29, 2026'
 
 const mail = <a href={`mailto:${company.email}`}>{company.email}</a>
 
@@ -29,11 +29,11 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          <strong>We do not require accounts.</strong> You can use every App without
-          signing in, and our Apps never ask for your phone number or a password. Some Apps
-          may offer optional sign-in with Google to back up and sync your data; if you
-          choose to sign in, we receive the information described in{' '}
-          <a href="#accounts">If you choose to sign in</a>. If you email us, we receive your
+          <strong>Most of our Apps do not require an account.</strong> Mileage is the
+          exception: you need an account to use it. Some other Apps offer optional sign-in
+          to back up and sync your data. Our Apps never ask for your phone number. If you
+          sign in, we receive the information described in{' '}
+          <a href="#accounts">Accounts and sign-in</a>. If you email us, we receive your
           email address and whatever you choose to include in your message.
         </p>
         <p>Depending on the App and the features you use, the following information may be processed:</p>
@@ -60,13 +60,14 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Device permissions:</strong> some features need permissions such as
-            location, nearby WiFi information, or notifications. Information accessed through
+            location (including location in the background), physical activity, nearby
+            devices, nearby WiFi information, or notifications. Information accessed through
             these permissions is used on your device to provide the feature and is not sent
             to us unless a specific feature says otherwise.
           </li>
           <li>
-            <strong>Data you create in an App</strong> (for example, saved results or
-            history) is stored on your device. It is not uploaded to our servers unless you
+            <strong>Data you create in an App</strong> (for example, saved results, history,
+            or trips) is stored on your device. It is not uploaded to our servers unless you
             choose to sign in to an App that offers backup and sync, as described below.
           </li>
         </ul>
@@ -75,23 +76,38 @@ const sections: LegalSection[] = [
   },
   {
     id: 'accounts',
-    title: 'If you choose to sign in',
+    title: 'Accounts and sign-in',
     body: (
       <>
         <p>
-          Signing in is always optional. If you never sign in, nothing in this section
-          applies to you and your App data stays on your device. Where an App offers
-          sign-in, it uses <strong>Google sign-in through Firebase Authentication</strong>.
-          Today this applies only to Brasa, in versions that include sign-in (see{' '}
-          <a href="#apps">Apps covered by this policy</a>).
+          Our Apps handle sign-in through <strong>Firebase Authentication</strong>. Two Apps
+          use it today (see <a href="#apps">Apps covered by this policy</a>):
         </p>
+        <ul>
+          <li>
+            <strong>Brasa:</strong> sign-in is optional, with Google, in versions that
+            include it. If you never sign in, nothing in this section applies to you and
+            your Brasa data stays on your device.
+          </li>
+          <li>
+            <strong>Mileage:</strong> an account is required. You can sign in with Google,
+            with an email and password, or with an emailed sign-in link.
+          </li>
+        </ul>
         <p>When you sign in:</p>
         <ul>
           <li>
             <strong>Account information:</strong> Google shares your name, email address,
             and profile photo with the App so it can show which account you are signed in
             with. Firebase Authentication keeps your email address and a Firebase user ID
-            to manage your account.
+            to manage your account. If you sign in with a password, Firebase stores it in
+            hashed form; we never see it.
+          </li>
+          <li>
+            <strong>Account profile:</strong> for Mileage, Cloud Firestore stores a profile
+            under your Firebase user ID with your email address, name, plan, number of
+            seats, when the account was created and last used, and the driver type you
+            pick. Your Mileage trips are not part of it: they stay on your phone.
           </li>
           <li>
             <strong>Synced App data:</strong> the App stores your data in Cloud Firestore
@@ -106,9 +122,10 @@ const sections: LegalSection[] = [
           for advertising. It is encrypted in transit.
         </p>
         <p>
-          <strong>Signing out</strong> removes the synced data from that device; it stays
-          in your account so you can sign in again later. <strong>Deleting your
-          account</strong> permanently deletes your synced data and your Firebase account.
+          <strong>Signing out</strong> of Brasa removes the synced data from that device; it
+          stays in your account so you can sign in again later. Signing out of Mileage keeps
+          your trips on that phone. <strong>Deleting your
+          account</strong> permanently deletes your Firebase account and the data stored with it.
           See <a href="#retention">Data retention and deletion</a>.
         </p>
       </>
@@ -135,11 +152,19 @@ const sections: LegalSection[] = [
           <li>
             <strong>Google Analytics for Firebase</strong> (usage analytics),{' '}
             <strong>Firebase Crashlytics</strong> (crash reporting),{' '}
-            <strong>Firebase Remote Config</strong> (feature settings), and, for optional
-            sign-in, <strong>Firebase Authentication</strong> (Google sign-in) and{' '}
-            <strong>Cloud Firestore</strong> (backup and sync). See the{' '}
+            <strong>Firebase Remote Config</strong> (feature settings), and, for sign-in,{' '}
+            <strong>Firebase Authentication</strong> (accounts) and{' '}
+            <strong>Cloud Firestore</strong> (account profiles, backup, and sync). See the{' '}
             <a href="https://firebase.google.com/support/privacy" rel="noopener">
               Firebase privacy information
+            </a>
+            .
+          </li>
+          <li>
+            <strong>Google Maps SDK for Android</strong> (maps). Showing a map downloads map
+            tiles from Google. See the{' '}
+            <a href="https://policies.google.com/privacy" rel="noopener">
+              Google Privacy Policy
             </a>
             .
           </li>
@@ -186,7 +211,7 @@ const sections: LegalSection[] = [
         <li>To understand which features are used so we can improve them.</li>
         <li>To show ads that keep our free Apps free, and to measure their performance.</li>
         <li>To unlock and restore purchases.</li>
-        <li>If you choose to sign in, to back up and sync your data and manage your account.</li>
+        <li>If you sign in, to manage your account and, where an App offers it, to back up and sync your data.</li>
         <li>To answer your questions and support requests.</li>
         <li>To comply with the law and protect our rights, our users, and the public.</li>
       </ul>
@@ -231,13 +256,15 @@ const sections: LegalSection[] = [
           App deletes everything the App stored locally.
         </li>
         <li>
-          <strong>Sign in or out:</strong> where an App offers sign-in, it is optional.
-          Signing out removes synced data from that device and keeps it in your account.
+          <strong>Sign in or out:</strong> sign-in is optional in every App except Mileage,
+          which needs an account. Signing out of Brasa removes synced data from that device
+          and keeps it in your account.
         </li>
         <li>
           <strong>Delete your account:</strong> where an App offers sign-in, you can delete
-          your account and synced data from the App's settings or by request. For Brasa,
-          see <Link to={routes.brasaDeleteAccount.path}>Delete your Brasa account</Link>.
+          your account and its data from the App's settings or by request. See{' '}
+          <Link to={routes.brasaDeleteAccount.path}>Delete your Brasa account</Link> and{' '}
+          <Link to={routes.mileageDeleteAccount.path}>Delete your Mileage account</Link>.
         </li>
       </ul>
     ),
@@ -255,11 +282,12 @@ const sections: LegalSection[] = [
           our records.
         </p>
         <p>
-          If you choose to sign in, your account and synced App data are kept until you
-          delete your account. You can delete it from the App's settings, or by request if
-          you no longer have the App. Deletion removes your synced data and your Firebase
-          account. For Brasa, see{' '}
-          <Link to={routes.brasaDeleteAccount.path}>Delete your Brasa account</Link>.
+          If you sign in, your account and the data stored with it are kept until you delete
+          your account. You can delete it from the App's settings, or by request if you no
+          longer have the App. Deletion removes your Firebase account and the data stored
+          with it, and we keep nothing else tied to the account unless the law requires it.
+          See <Link to={routes.brasaDeleteAccount.path}>Delete your Brasa account</Link> and{' '}
+          <Link to={routes.mileageDeleteAccount.path}>Delete your Mileage account</Link>.
         </p>
         <p>
           To ask us to delete data associated with your device, your account, or your
@@ -318,9 +346,13 @@ const sections: LegalSection[] = [
         {apps.map((app) => (
           <div key={app.name} className="app-note">
             <h3>
-              <a href={app.playUrl} rel="noopener">
-                {app.name}
-              </a>
+              {app.playUrl ? (
+                <a href={app.playUrl} rel="noopener">
+                  {app.name}
+                </a>
+              ) : (
+                app.name
+              )}
             </h3>
             <ul>
               {app.dataNotes.map((note) => (
@@ -369,9 +401,9 @@ export function PrivacyPolicy() {
       intro={
         <p className="lede">
           This policy explains what information {company.legalName}'s apps and website
-          collect, why, and the choices you have. The short version: accounts are optional, we
-          never sell your data, and anything you create in our apps stays on your device
-          unless you choose to sign in and sync it.
+          collect, why, and the choices you have. The short version: most of our apps work
+          without an account, we never sell your data, and anything you create in our apps
+          stays on your device unless you choose to sign in and sync it.
         </p>
       }
       sections={sections}
