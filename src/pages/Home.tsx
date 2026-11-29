@@ -1,6 +1,6 @@
 import { Layout } from '../components/Layout'
 import { Logo } from '../components/Logo'
-import { apps, company, routes } from '../content/site'
+import { company, listedApps, routes } from '../content/site'
 
 function Check() {
   return (
@@ -47,13 +47,13 @@ export function Home() {
         <header className="section-head">
           <h2 id="apps-heading">Our apps</h2>
           <p>
-            {apps.length === 1
+            {listedApps.length === 1
               ? 'One app so far, with more on the stove.'
-              : `${apps.length} apps so far, with more on the stove.`}
+              : `${listedApps.length} apps so far, with more on the stove.`}
           </p>
         </header>
         <ul className="app-list">
-          {apps.map((app) => (
+          {listedApps.map((app) => (
             <li key={app.name} className="app-card">
               <div className="app-body">
                 <span className="tag">Android</span>
